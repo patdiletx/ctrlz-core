@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ctrlz Dashboard - Premium Analytics</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f10;
+            --bg-secondary: #1a1a1d;
+            --bg-tertiary: #252529;
+            --bg-card: #1e1e22;
+            --accent-green: #4ec9b0;
+            --accent-cyan: #569cd6;
+            --accent-purple: #c586c0;
+            --accent-orange: #f0ad4e;
+            --accent-red: #e74c3c;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666;
+            --border-color: #333;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .license-badge {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-change {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .change-positive {
+            color: var(--accent-green);
+        }
+
+        .change-negative {
+            color: var(--accent-red);
+        }
+
+        /* Chart Container */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.focus {
+            background: rgba(78, 201, 176, 0.2);
+            color: var(--accent-green);
+        }
+
+        .activity-icon.distraction {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--accent-red);
+        }
+
+        .activity-icon.meeting {
+            background: rgba(86, 156, 214, 0.2);
+            color: var(--accent-cyan);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .activity-time {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .setting-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: var(--border-color);
+            border-radius: 13px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .toggle.active {
+            background: var(--accent-green);
+        }
+
+        .toggle::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: var(--transition);
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error States */
+        .error-message {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--accent-red);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 1rem 0.5rem;
+            }
+            
+            .nav-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+                padding: 1rem;
+            }
+            
+            .chart-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">Ctrl<span>Z</span> <span style="font-size: 0.8rem; opacity: 0.7;">Pro</span></div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Analytics</div>
+                <div class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span>
+                    <span>Overview</span>
+                </div>
+                <div class="nav-item" data-section="productivity">
+                    <span class="nav-icon">⚡</span>
+                    <span>Productivity</span>
+                </div>
+                <div class="nav-item" data-section="timeline">
+                    <span class="nav-icon">🕐</span>
+                    <span>Timeline</span>
+                </div>
+                <div class="nav-item" data-section="patterns">
+                    <span class="nav-icon">🎯</span>
+                    <span>Patterns</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Tools</div>
+                <div class="nav-item" data-section="search">
+                    <span class="nav-icon">🔍</span>
+                    <span>Smart Search</span>
+                </div>
+                <div class="nav-item" data-section="reports">
+                    <span class="nav-icon">📝</span>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" data-section="export">
+                    <span class="nav-icon">📤</span>
+                    <span>Export Data</span>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">System</div>
+                <div class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </div>
+                <div class="nav-item" data-section="license">
+                    <span class="nav-icon">💎</span>
+                    <span>License</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Dashboard</h1>
+                    <p class="dashboard-subtitle">Premium Analytics & Insights</p>
+                </div>
+                <div class="license-badge">
+                    <span>💎</span>
+                    <span id="license-status">Premium Active</span>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="overview-section" class="dashboard-section">
+                <!-- Stats Cards -->
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Focus Score</span>
+                            <span class="card-icon">🎯</span>
+                        </div>
+                        <div class="card-value" id="focus-score">--</div>
+                        <div class="card-change change-positive">
+                            <span>↗</span>
+                            <span id="focus-change">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Episodes Today</span>
+                            <span class="card-icon">📝</span>
+                        </div>
+                        <div class="card-value" id="episodes-count">--</div>
+                        <div class="card-change">
+                            <span id="episodes-change">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Deep Work Time</span>
+                            <span class="card-icon">⏱️</span>
+                        </div>
+                        <div class="card-value" id="deep-work-time">--</div>
+                        <div class="card-change change-positive">
+                            <span>↗</span>
+                            <span id="deep-work-change">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Interruptions</span>
+                            <span class="card-icon">⚠️</span>
+                        </div>
+                        <div class="card-value" id="interruptions-count">--</div>
+                        <div class="card-change change-negative">
+                            <span>↘</span>
+                            <span id="interruptions-change">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Productivity Timeline</h3>
+                            <p class="chart-subtitle">Your focus levels throughout the day</p>
+                        </div>
+                        <div class="chart-placeholder" id="productivity-chart">
+                            📈 Interactive productivity chart will appear here
+                        </div>
+                    </div>
+
+                    <div class="activity-feed">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Recent Activity</h3>
+                        </div>
+                        <div id="activity-list">
+                            <!-- Activity items will be populated by JavaScript -->
+                            <div class="activity-item">
+                                <div class="activity-icon focus">🎯</div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Deep Focus Session</div>
+                                    <div class="activity-description">Working on API implementation</div>
+                                    <div class="activity-time">2 minutes ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section (Hidden by default) -->
+            <div id="settings-section" class="dashboard-section" style="display: none;">
+                <div class="settings-panel">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Dashboard Settings</h3>
+                        <p class="chart-subtitle">Customize your premium experience</p>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Real-time Updates</div>
+                            <div class="setting-description">Automatically refresh data every 30 seconds</div>
+                        </div>
+                        <div class="toggle active" data-setting="real-time"></div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Smart Notifications</div>
+                            <div class="setting-description">Get alerts for productivity insights</div>
+                        </div>
+                        <div class="toggle" data-setting="notifications"></div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Advanced Analytics</div>
+                            <div class="setting-description">Enable AI-powered pattern recognition</div>
+                        </div>
+                        <div class="toggle active" data-setting="analytics"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License Section (Hidden by default) -->
+            <div id="license-section" class="dashboard-section" style="display: none;">
+                <div class="settings-panel">
+                    <div class="chart-header">
+                        <h3 class="chart-title">License Management</h3>
+                        <p class="chart-subtitle">Manage your premium subscription</p>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">License Status</div>
+                            <div class="setting-description" id="license-details">Loading license information...</div>
+                        </div>
+                        <div id="license-indicator" class="license-badge">
+                            <span>💎</span>
+                            <span>Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Dashboard JavaScript functionality
+        class DashboardApp {
+            constructor() {
+                this.currentSection = 'overview';
+                this.isLicenseValid = false;
+                this.init();
+            }
+
+            async init() {
+                await this.checkLicense();
+                this.initNavigation();
+                this.initToggles();
+                if (this.isLicenseValid) {
+                    await this.loadDashboardData();
+                    this.startRealTimeUpdates();
+                }
+            }
+
+            async checkLicense() {
+                try {
+                    // Use Tauri API to check license status
+                    const licenseStatus = await window.__TAURI__.invoke('check_license_status');
+                    this.isLicenseValid = licenseStatus.valid;
+                    
+                    if (this.isLicenseValid) {
+                        document.getElementById('license-status').textContent = 'Premium Active';
+                        document.getElementById('license-details').textContent = 
+                            `Active since ${licenseStatus.activated_date}`;
+                    } else {
+                        document.getElementById('license-status').textContent = 'License Required';
+                        document.getElementById('license-details').textContent = 
+                            'Premium license required for dashboard access';
+                        this.showLicenseError();
+                    }
+                } catch (error) {
+                    console.error('Error checking license:', error);
+                    this.showError('Failed to verify premium license');
+                }
+            }
+
+            async loadDashboardData() {
+                try {
+                    const data = await window.__TAURI__.invoke('get_dashboard_data');
+                    this.updateStats(data);
+                    this.updateActivityFeed(data.recent_activity);
+                } catch (error) {
+                    console.error('Error loading dashboard data:', error);
+                    this.showError('Failed to load dashboard data');
+                }
+            }
+
+            updateStats(data) {
+                document.getElementById('focus-score').textContent = data.focus_score || '85';
+                document.getElementById('episodes-count').textContent = data.episodes_count || '12';
+                document.getElementById('deep-work-time').textContent = data.deep_work_time || '4.2h';
+                document.getElementById('interruptions-count').textContent = data.interruptions || '3';
+                
+                // Update change indicators
+                document.getElementById('focus-change').textContent = '+5% vs yesterday';
+                document.getElementById('episodes-change').textContent = '+2 from yesterday';
+                document.getElementById('deep-work-change').textContent = '+1.2h vs yesterday';
+                document.getElementById('interruptions-change').textContent = '-2 vs yesterday';
+            }
+
+            updateActivityFeed(activities) {
+                const activityList = document.getElementById('activity-list');
+                if (!activities || activities.length === 0) return;
+
+                activityList.innerHTML = activities.map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-icon ${activity.type}">
+                            ${activity.icon}
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">${activity.title}</div>
+                            <div class="activity-description">${activity.description}</div>
+                            <div class="activity-time">${activity.time_ago}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            initNavigation() {
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        const section = e.currentTarget.dataset.section;
+                        this.switchSection(section);
+                    });
+                });
+            }
+
+            switchSection(sectionName) {
+                // Update navigation
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+
+                // Show/hide sections
+                document.querySelectorAll('.dashboard-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                const targetSection = document.getElementById(`${sectionName}-section`);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                }
+
+                this.currentSection = sectionName;
+            }
+
+            initToggles() {
+                document.querySelectorAll('.toggle').forEach(toggle => {
+                    toggle.addEventListener('click', (e) => {
+                        const setting = e.currentTarget.dataset.setting;
+                        e.currentTarget.classList.toggle('active');
+                        this.updateSetting(setting, e.currentTarget.classList.contains('active'));
+                    });
+                });
+            }
+
+            async updateSetting(setting, value) {
+                try {
+                    await window.__TAURI__.invoke('update_dashboard_setting', {
+                        setting: setting,
+                        value: value
+                    });
+                } catch (error) {
+                    console.error('Error updating setting:', error);
+                }
+            }
+
+            startRealTimeUpdates() {
+                setInterval(async () => {
+                    if (this.currentSection === 'overview') {
+                        await this.loadDashboardData();
+                    }
+                }, 30000); // Update every 30 seconds
+            }
+
+            showError(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.textContent = message;
+                
+                const mainContent = document.querySelector('.main-content');
+                mainContent.insertBefore(errorDiv, mainContent.firstChild);
+                
+                setTimeout(() => {
+                    errorDiv.remove();
+                }, 5000);
+            }
+
+            showLicenseError() {
+                const mainContent = document.querySelector('.main-content');
+                mainContent.innerHTML = `
+                    <div class="dashboard-header">
+                        <div>
+                            <h1 class="dashboard-title">Premium License Required</h1>
+                            <p class="dashboard-subtitle">Upgrade to access the dashboard</p>
+                        </div>
+                    </div>
+                    <div class="error-message">
+                        <h3>🔒 Premium Feature</h3>
+                        <p>The Dashboard GUI is a premium feature. Please activate your license to continue.</p>
+                        <p>Run <code>ctrlz license activate YOUR-KEY</code> in your terminal.</p>
+                        <p>Need a license? Visit <a href="https://ctrlz.app/pricing" style="color: var(--accent-cyan);">ctrlz.app/pricing</a></p>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new DashboardApp();
+        });
+    </script>
+</body>
+</html>

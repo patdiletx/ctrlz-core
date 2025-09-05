@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CtrlZ - Cognitive Flow Restoration</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f10;
+            --bg-secondary: #1a1a1d;
+            --bg-tertiary: #252529;
+            --accent-green: #4ec9b0;
+            --accent-cyan: #569cd6;
+            --accent-purple: #c586c0;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .hero {
+            padding: 5rem 0;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .terminal-demo {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--bg-tertiary);
+            padding: 1.5rem;
+            margin: 3rem auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .dot-red { background-color: #ff5f56; }
+        .dot-yellow { background-color: #ffbd2e; }
+        .dot-green { background-color: #27c93f; }
+
+        .terminal-title {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .terminal-body {
+            line-height: 1.8;
+        }
+
+        .terminal-line {
+            margin-bottom: 0.5rem;
+        }
+
+        .terminal-prompt {
+            color: var(--accent-green);
+            margin-right: 0.5rem;
+        }
+
+        .terminal-command {
+            color: var(--text-primary);
+        }
+
+        .terminal-output {
+            color: var(--text-secondary);
+        }
+
+        .terminal-success {
+            color: var(--accent-green);
+        }
+
+        .terminal-warning {
+            color: var(--accent-cyan);
+        }
+
+        .terminal-info {
+            color: var(--accent-purple);
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid var(--bg-tertiary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 5rem 0;
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            margin: 5rem 0;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 201, 176, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(86, 156, 214, 0.1);
+        }
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--bg-tertiary);
+        }
+
+        .pricing-card.popular {
+            border: 1px solid var(--accent-purple);
+            position: relative;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-purple);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pricing-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: var(--accent-green);
+            margin-right: 0.5rem;
+        }
+
+        .testimonial {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-green);
+            font-style: italic;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--bg-tertiary);
+            margin-top: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+                margin: 1rem auto 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo">Ctrl<span>Z</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Your flow has a <code>ctrl+z</code></h1>
+            <p>CtrlZ restores your cognitive context after any interruption. 100% local. 0% cloud. 100% yours.</p>
+            <div class="terminal-demo">
+                <div class="terminal-header">
+                    <div class="terminal-dot dot-red"></div>
+                    <div class="terminal-dot dot-yellow"></div>
+                    <div class="terminal-dot dot-green"></div>
+                    <div class="terminal-title">terminal — bash</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">monitor --active</span></div>
+                    <div class="terminal-line"><span class="terminal-success">🟢 In flow mode:</span> editor.py | terminal | docs/api.md | browser (tab 3)</div>
+                    <div class="terminal-line"></div>
+                    <div class="terminal-line"><span class="terminal-warning">🔔 Interruption detected:</span> "Team meeting - 15 min"</div>
+                    <div class="terminal-line"></div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">capture-context</span></div>
+                    <div class="terminal-line"><span class="terminal-success">✅ Context saved:</span></div>
+                    <div class="terminal-line">- Main file: <span class="terminal-info">api/handlers.go</span>, line 87</div>
+                    <div class="terminal-line">- Task in progress: Implement token validation</div>
+                    <div class="terminal-line">- Mental note: "Check expiry before signing"</div>
+                    <div class="terminal-line">- Clipboard: <span class="terminal-info">jwt.Verify(token, key)</span></div>
+                    <div class="terminal-line"></div>
+                    <div class="terminal-line"><span class="terminal-warning">⏳ Handling interruption...</span></div>
+                    <div class="terminal-line"></div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-command">ctrlz --resume</span></div>
+                    <div class="terminal-line"><span class="terminal-warning">🔁 Restoring your flow...</span></div>
+                    <div class="terminal-line"><span class="terminal-success">📂 Applications reopened</span></div>
+                    <div class="terminal-line"><span class="terminal-success">📝 Context summary loaded</span></div>
+                    <div class="terminal-line"><span class="terminal-success">💬 "You were implementing JWT validation and needed to check expiry before signing."</span></div>
+                    <div class="terminal-line"><span class="terminal-success">✅ Ready. Your mind is back.</span></div>
+                </div>
+            </div>
+            <div>
+                <a href="#demo" class="btn btn-primary">Try Interactive Demo</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="section">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">CtrlZ seamlessly integrates with your workflow to capture and restore your cognitive context</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Detects Your Context</h3>
+                    <p class="feature-description">Monitors your apps, windows, and activity in real-time. Intelligent, not intrusive.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Analyzes With Local AI</h3>
+                    <p class="feature-description">Processes your work state locally with lightweight models. Nothing leaves your machine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Returns You To Flow</h3>
+                    <p class="feature-description">When you return, CtrlZ shows exactly where you were—and what you were thinking.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Privacy By Design</h2>
+                <p class="section-description">Your data never leaves your device. Everything happens locally with strong encryption.</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Local Encryption</h3>
+                    <p class="feature-description">All your context snapshots are encrypted with AES-256 directly on disk.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧹</div>
+                    <h3 class="feature-title">Auto Deletion</h3>
+                    <p class="feature-description">Configure retention: 24h, 7 days, or manual. Your data doesn't accumulate.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3 class="feature-title">No Telemetry</h3>
+                    <p class="feature-description">We collect nothing. Not even that you're using the app.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📶</div>
+                    <h3 class="feature-title">Works Offline</h3>
+                    <p class="feature-description">100% offline. No internet connection required. Fast, reliable, always available.</p>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <p class="testimonial-text">"I've recovered at least one hour of pure flow daily. It's like having an extended working memory."</p>
+                <p class="testimonial-author">— Senior Software Engineer, fintech</p>
+            </div>
+        </section>
+
+        <section id="pricing" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Open Core vs Pro</h2>
+                <p class="section-description">Choose the plan that fits your workflow needs</p>
+            </div>
+            <div class="pricing">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Free (Open Source)</h3>
+                        <div class="pricing-price">$0</div>
+                        <p class="pricing-description">For individuals and developers who want to try CtrlZ</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Basic app monitoring</li>
+                        <li>Manual context capture</li>
+                        <li>Local encrypted storage (AES-256)</li>
+                        <li>Open-source and auditable</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Download Free</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-tag">Popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Pro (Premium)</h3>
+                        <div class="pricing-price">$7<span class="pricing-duration">/month</span></div>
+                        <p class="pricing-description">For professionals who need advanced features</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Automatic interruption detection</li>
+                        <li>Cognitive state analysis with local AI</li>
+                        <li>Encrypted sync between devices (optional)</li>
+                        <li>Smart silence mode (pause notifications)</li>
+                        <li>Priority support and beta access</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Join Early Access</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to never lose your flow again?</h2>
+            <p class="cta-description">Download the open-source version or join our early access program to get Pro features before launch.</p>
+            <div>
+                <a href="#" class="btn btn-primary">Download Free Version</a>
+                <a href="#" class="btn btn-secondary">Join Early Access</a>
+            </div>
+            <p class="copyright">🔒 100% private. No spam. Cancel anytime.</p>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#">GitHub</a>
+                <a href="#">Documentation</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="copyright">© 2025 CtrlZ. Built for developers, by developers.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple animation for terminal demo
+        document.addEventListener('DOMContentLoaded', function() {
+            const demoButton = document.querySelector('a[href="#demo"]');
+            if (demoButton) {
+                demoButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const terminal = document.querySelector('.terminal-demo');
+                    terminal.scrollIntoView({ behavior: 'smooth' });
+                    terminal.style.boxShadow = '0 0 20px rgba(78, 201, 176, 0.6)';
+                    setTimeout(() => {
+                        terminal.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

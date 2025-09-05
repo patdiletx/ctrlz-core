@@ -1,0 +1,9 @@
+Analyzing the application shown in this screenshot for productivity scoring. Extract and structure the following information in JSON format:
+{
+  "app": "Name of the application shown (e.g. 'Visual Studio Code', 'Google Chrome', etc.)",
+  "purpose": "Primary purpose of what the user is doing (e.g. 'coding', 'research', 'communication', 'entertainment', etc.)",
+  "key_elements": ["List of 3-7 key UI elements or content visible in the screenshot that indicate the app and purpose"],
+  "sentiment": "Overall sentiment or mood of the interface (choose one: 'productive', 'distracting', 'neutral', 'creative', 'analytical')",
+  "summary": "Brief 15-word summary of what is happening in the screenshot"
+}
+Only respond with the properly formatted JSON. No additional text.

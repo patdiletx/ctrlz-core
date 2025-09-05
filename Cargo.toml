@@ -1,0 +1,38 @@
+[package]
+name = "ctrlz"
+version = "0.1.0"
+edition = "2021"
+description = "Open-source cognitive memory system - Your mind has a ctrl+z"
+authors = ["ctrlz contributors"]
+license = "MIT"
+repository = "https://github.com/ctrlz-dev/ctrlz"
+homepage = "https://github.com/ctrlz-dev/ctrlz"
+keywords = ["productivity", "cognitive", "memory", "ai", "ollama"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+tauri = { version = "2.0.0-rc.0", features = [] }
+tauri-plugin-screenshots = "2.2.0"
+keyboard-types = "0.7.0"
+enigo = "0.1.0"
+reqwest = { version = "0.12", features = ["json"] }
+tokio = { version = "1", features = ["full"] }
+base64 = "0.21"
+serde_json = "1.0"
+windows-sys = { version = "0.48", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation"] }
+rusqlite = { version = "0.30", features = ["bundled"] }
+sqlite-vec = "0.1"
+bytemuck = "1.13"
+serde = { version = "1.0", features = ["derive"] }
+uuid = { version = "1.0", features = ["v4"] }
+chrono = { version = "0.4.26", features = ["serde"] }
+humantime = "2.1"
+anyhow = "1.0"
+dirs = "5.0"
+clap = { version = "4.4", features = ["derive", "string"] }
+
+[build-dependencies]
+tauri-build = { version = "2.0.0-rc.0", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
